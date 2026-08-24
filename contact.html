@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Jhanvi Enterprises</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = { theme: { extend: { colors: {
+        'jh-dark':'#0B1120','jh-darker':'#0F172A','jh-surface':'#1E293B','jh-border':'#334155',
+        'jh-green':'#16A34A','jh-green-light':'#22C55E','jh-text':'#F8FAFC','jh-muted':'#94A3B8','jh-secondary':'#CBD5E1'
+    }}}}
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+        html{scroll-behavior:smooth} body{background:#0B1120;color:#F8FAFC;font-family:'Inter',system-ui,sans-serif}
+        .font-mono{font-family:'JetBrains Mono',monospace}
+        .glass-nav{background:rgba(11,17,32,0.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(51,65,85,0.5)}
+        .fade-in{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease-out,transform 0.7s ease-out}
+        .fade-in.visible{opacity:1;transform:translateY(0)}
+        .glow-btn{box-shadow:0 0 20px rgba(22,163,74,0.3);transition:all 0.3s ease}
+        .glow-btn:hover{box-shadow:0 0 30px rgba(34,197,94,0.5)}
+        .spec-badge{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.05em}
+        .grid-pattern{background-image:radial-gradient(rgba(51,65,85,0.3) 1px,transparent 1px);background-size:24px 24px}
+        .input-field{width:100%;background:#0B1120;border:1px solid #334155;border-radius:0.75rem;padding:0.75rem 1rem;color:#F8FAFC;outline:none;transition:border-color 0.3s ease}
+        .input-field:focus{border-color:#16A34A}
+        .input-field.error{border-color:#EF4444}
+        .input-field.valid{border-color:#22C55E}
+        .drop-zone{border:2px dashed #334155;border-radius:0.75rem;padding:2rem;text-align:center;cursor:pointer;transition:all 0.3s ease}
+        .drop-zone:hover,.drop-zone.dragover{border-color:#16A34A;background:rgba(22,163,74,0.05)}
+        .why-card{transition:all 0.3s ease}
+        .why-card:hover{transform:translateY(-6px);border-color:#16A34A}
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Navigation -->
+<nav class="fixed w-full z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <a href="index.html" class="flex items-center gap-3 flex-shrink-0">
+                <img class="h-10 w-auto" src="assets/images/logo.png" alt="Jhanvi Enterprises">
+                <span class="text-lg font-bold tracking-tight hidden sm:block">Jhanvi <span class="text-jh-green">Enterprises</span></span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-jh-secondary hover:text-white transition-colors">Home</a>
+                <a href="products.html" class="text-jh-secondary hover:text-white transition-colors">Products</a>
+                <a href="estimator.html" class="text-jh-secondary hover:text-white transition-colors">Estimator</a>
+                <a href="contact.html" class="text-jh-green font-medium transition-colors">Contact</a>
+                <a href="#quote" class="glow-btn bg-jh-green hover:bg-jh-green-light text-white px-5 py-2.5 rounded-lg font-semibold text-sm">Request Quote</a>
+            </div>
+            <button id="mobile-toggle" class="md:hidden text-jh-secondary hover:text-white" aria-label="Toggle menu">
+                <svg class="w-7 h-7" id="hamburger" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <svg class="w-7 h-7 hidden" id="close-x" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-jh-darker border-t border-jh-border">
+        <div class="px-4 py-4 space-y-2">
+            <a href="index.html" class="block px-4 py-3 rounded-lg text-jh-secondary hover:bg-jh-surface">Home</a>
+            <a href="products.html" class="block px-4 py-3 rounded-lg text-jh-secondary hover:bg-jh-surface">Products</a>
+            <a href="estimator.html" class="block px-4 py-3 rounded-lg text-jh-secondary hover:bg-jh-surface">Estimator</a>
+            <a href="contact.html" class="block px-4 py-3 rounded-lg text-jh-green bg-jh-surface font-medium">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="relative h-[35vh] min-h-[280px] flex items-center pt-20">
+    <div class="absolute inset-0"><img src="assets/images/extracted_hero/p16_X4.jpg" alt="Jhanvi Enterprises" class="w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-r from-jh-dark via-jh-dark/85 to-jh-dark/60"></div></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full fade-in">
+        <nav class="flex text-sm text-jh-muted mb-4" aria-label="Breadcrumb">
+            <a href="index.html" class="hover:text-white transition-colors">Home</a>
+            <svg class="w-4 h-4 mx-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"/></svg>
+            <span class="text-white">Contact</span>
+        </nav>
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">GET IN <span class="text-jh-green">TOUCH</span></h1>
+        <p class="text-lg text-jh-secondary mt-3 max-w-lg">Request a quote or discuss your perimeter security project with our experts.</p>
+    </div>
+</section>
+
+<!-- Contact Content -->
+<section class="py-16 bg-jh-dark grid-pattern" id="quote">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+            <!-- Form (2 cols) -->
+            <div class="lg:col-span-2 bg-jh-surface rounded-2xl border border-jh-border p-6 md:p-10 fade-in">
+                <h2 class="text-2xl font-bold mb-1">Request for <span class="text-jh-green">Quote</span></h2>
+                <p class="text-jh-muted text-sm mb-8">Fill in the details below and we'll respond within 24 hours.</p>
+
+                <form id="contact-form" novalidate>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-jh-secondary mb-2">Full Name *</label>
+                            <input type="text" id="f-name" required class="input-field" placeholder="Your full name">
+                            <p class="text-red-400 text-xs mt-1 hidden" id="e-name">Please enter your name.</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-jh-secondary mb-2">Company Name *</label>
+                            <input type="text" id="f-company" required class="input-field" placeholder="Company name">
+                            <p class="text-red-400 text-xs mt-1 hidden" id="e-company">Please enter company name.</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-jh-secondary mb-2">Email Address *</label>
+                            <input type="email" id="f-email" required class="input-field" placeholder="email@company.com">
+                            <p class="text-red-400 text-xs mt-1 hidden" id="e-email">Please enter a valid email.</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-jh-secondary mb-2">Phone Number *</label>
+                            <input type="tel" id="f-phone" required class="input-field" placeholder="+91-XXXXXXXXXX" value="+91-">
+                            <p class="text-red-400 text-xs mt-1 hidden" id="e-phone">Please enter phone number.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-jh-secondary mb-2">Project Type</label>
+                            <select id="f-type" class="input-field">
+                                <option value="">Select...</option>
+                                <option value="New Installation">New Installation</option>
+                                <option value="Upgrade/Replacement">Upgrade / Replacement</option>
+                                <option value="Maintenance">Maintenance</option>
+                                <option value="Consultation">Consultation</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-jh-secondary mb-2">Product Interest</label>
+                            <select id="f-product" class="input-field">
+                                <option value="">Select...</option>
+                                <option value="Welded Mesh Systems">Welded Mesh Systems</option>
+                                <option value="High Security Fence (358)">High Security Fence (358)</option>
+                                <option value="K-4 Crash Rated Barrier">K-4 Crash Rated Barrier</option>
+                                <option value="Active Electric Fence">Active Electric Fence</option>
+                                <option value="Gates & Automation">Gates &amp; Automation</option>
+                                <option value="Not Sure - Need Consultation">Not Sure - Need Consultation</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-jh-secondary mb-2">Estimated Perimeter (m)</label>
+                            <input type="number" id="f-perimeter" class="input-field" placeholder="e.g. 500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-jh-secondary mb-2">Project Location</label>
+                            <input type="text" id="f-location" class="input-field" placeholder="City, State">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-jh-secondary mb-2">Timeline</label>
+                            <select id="f-timeline" class="input-field">
+                                <option value="">Select...</option>
+                                <option value="Immediate (< 1 month)">Immediate (&lt; 1 month)</option>
+                                <option value="Short-term (1-3 months)">Short-term (1-3 months)</option>
+                                <option value="Medium-term (3-6 months)">Medium-term (3-6 months)</option>
+                                <option value="Long-term (6+ months)">Long-term (6+ months)</option>
+                                <option value="Just Exploring">Just Exploring</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- File Upload Simulator -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-jh-secondary mb-2">Tender Specification (optional)</label>
+                        <div class="drop-zone" id="drop-zone" onclick="document.getElementById('f-file').click()">
+                            <input type="file" id="f-file" class="hidden" accept=".pdf,.doc,.docx,.xlsx" onchange="handleFile(this)">
+                            <svg class="w-8 h-8 text-jh-muted mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                            <p class="text-jh-muted text-sm" id="file-label">Click to upload or drag &amp; drop<br><span class="text-xs">PDF, DOC, XLSX (max 10MB)</span></p>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-jh-secondary mb-2">Additional Requirements</label>
+                        <textarea id="f-message" rows="4" class="input-field resize-none" placeholder="Tell us about your project requirements, special conditions, or questions..."></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button type="button" onclick="submitWhatsApp()" class="flex-1 glow-btn bg-jh-green hover:bg-jh-green-light text-white px-8 py-4 rounded-xl font-semibold flex items-center justify-center gap-3 transition-all text-lg">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            Send via WhatsApp
+                        </button>
+                        <button type="button" onclick="submitEmail()" class="flex-1 border-2 border-jh-border hover:border-jh-green text-white px-8 py-4 rounded-xl font-semibold flex items-center justify-center gap-3 transition-colors text-lg">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            Send via Email
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Contact Info (1 col) -->
+            <div class="space-y-6">
+                <!-- Company Card -->
+                <div class="bg-jh-surface rounded-2xl border border-jh-border p-6 fade-in">
+                    <img src="assets/images/logo.png" alt="Jhanvi Enterprises" class="h-12 mb-4">
+                    <h3 class="text-lg font-bold mb-1">Jhanvi Enterprises</h3>
+                    <p class="text-jh-secondary text-sm italic mb-6">"Where Quality Meets Security, We Fence."</p>
+                    <ul class="space-y-5">
+                        <li class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-jh-green/10 border border-jh-green/30 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-jh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div><p class="text-sm font-medium text-white">Head Office</p><p class="text-sm text-jh-muted mt-1">Plot No 942, Asbestos Colony, Kukatpally, Ranga Reddy, Hyderabad, Telangana, India</p></div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-jh-green/10 border border-jh-green/30 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-jh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div><p class="text-sm font-medium text-white">Phone</p><a href="tel:+918328014122" class="text-sm text-jh-muted hover:text-jh-green transition-colors block mt-1">+91-8328014122</a></div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-green-600/20 border border-green-500/30 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            </div>
+                            <div><p class="text-sm font-medium text-white">WhatsApp</p><a href="https://wa.me/918328014122" target="_blank" class="text-sm text-green-400 hover:text-green-300 transition-colors block mt-1">Chat on WhatsApp →</a></div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-jh-green/10 border border-jh-green/30 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-jh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div><p class="text-sm font-medium text-white">Email</p><a href="mailto:info@jhanvienterprises.co.in" class="text-sm text-jh-muted hover:text-jh-green transition-colors block mt-1">info@jhanvienterprises.co.in</a></div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-jh-green/10 border border-jh-green/30 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-jh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div><p class="text-sm font-medium text-white">Business Hours</p><p class="text-sm text-jh-muted mt-1">Mon - Sat, 9:00 AM - 6:00 PM IST</p></div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Map -->
+                <div class="rounded-2xl overflow-hidden border border-jh-border h-64 fade-in">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.8!2d78.3996!3d17.4947!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDI5JzQxLjAiTiA3OMKwMjMnNTguNiJF!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Jhanvi Enterprises Location"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-16 bg-jh-darker">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-center mb-10 fade-in">Why Choose <span class="text-jh-green">Jhanvi</span></h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="why-card bg-jh-surface border border-jh-border rounded-xl p-8 text-center fade-in">
+                <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-jh-green/10 border border-jh-green/30 flex items-center justify-center">
+                    <svg class="w-7 h-7 text-jh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Rapid Response</h3>
+                <p class="text-jh-muted text-sm">We respond to all inquiries within 24 hours with a preliminary assessment and quotation framework.</p>
+            </div>
+            <div class="why-card bg-jh-surface border border-jh-border rounded-xl p-8 text-center fade-in" style="transition-delay:0.1s">
+                <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center">
+                    <svg class="w-7 h-7 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Free Site Survey</h3>
+                <p class="text-jh-muted text-sm">Complimentary on-site survey for projects exceeding 500 linear meters, including terrain and soil assessment.</p>
+            </div>
+            <div class="why-card bg-jh-surface border border-jh-border rounded-xl p-8 text-center fade-in" style="transition-delay:0.2s">
+                <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center">
+                    <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Custom Solutions</h3>
+                <p class="text-jh-muted text-sm">Every project receives a tailored security assessment with product recommendations matched to your threat profile.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-jh-darker border-t border-jh-border pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <div><a href="index.html" class="flex items-center gap-3 mb-4"><img class="h-10 w-auto" src="assets/images/logo.png" alt="Jhanvi Enterprises"></a><p class="text-jh-secondary text-sm italic mb-4">"Where Quality Meets Security, We Fence."</p></div>
+            <div><h3 class="text-white font-semibold mb-6 uppercase tracking-wider text-sm">Quick Links</h3><ul class="space-y-3"><li><a href="index.html" class="text-jh-muted hover:text-jh-green transition-colors text-sm">Home</a></li><li><a href="products.html" class="text-jh-muted hover:text-jh-green transition-colors text-sm">Products</a></li><li><a href="estimator.html" class="text-jh-muted hover:text-jh-green transition-colors text-sm">Estimator</a></li><li><a href="contact.html" class="text-jh-muted hover:text-jh-green transition-colors text-sm">Contact</a></li></ul></div>
+            <div><h3 class="text-white font-semibold mb-6 uppercase tracking-wider text-sm">Products</h3><ul class="space-y-3"><li><a href="products.html?category=welded-mesh" class="text-jh-muted hover:text-jh-green transition-colors text-sm">Welded Mesh</a></li><li><a href="products.html?category=crash-rated" class="text-jh-muted hover:text-jh-green transition-colors text-sm">Crash Barriers</a></li><li><a href="products.html?category=active-electronic" class="text-jh-muted hover:text-jh-green transition-colors text-sm">Electric Fencing</a></li><li><a href="products.html?category=gates" class="text-jh-muted hover:text-jh-green transition-colors text-sm">Gates</a></li></ul></div>
+            <div><h3 class="text-white font-semibold mb-6 uppercase tracking-wider text-sm">Contact</h3><ul class="space-y-4"><li class="flex items-start gap-3"><svg class="w-5 h-5 text-jh-green mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span class="text-jh-muted text-sm">Kukatpally, Hyderabad</span></li><li class="flex items-center gap-3"><svg class="w-5 h-5 text-jh-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg><a href="https://wa.me/918328014122" class="text-jh-muted hover:text-jh-green transition-colors text-sm">+91-8328014122</a></li><li class="flex items-center gap-3"><svg class="w-5 h-5 text-jh-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><a href="mailto:info@jhanvienterprises.co.in" class="text-jh-muted hover:text-jh-green transition-colors text-sm">info@jhanvienterprises.co.in</a></li></ul></div>
+        </div>
+        <div class="pt-8 border-t border-jh-border flex flex-col md:flex-row justify-between items-center gap-4"><p class="text-jh-muted text-sm">&copy; 2024 Jhanvi Enterprises. All rights reserved.</p><p class="text-jh-muted text-xs">Engineered in Hyderabad, India 🇮🇳</p></div>
+    </div>
+</footer>
+
+<script>
+// Mobile menu
+document.getElementById('mobile-toggle').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+    document.getElementById('hamburger').classList.toggle('hidden');
+    document.getElementById('close-x').classList.toggle('hidden');
+});
+
+// Pre-fill product from URL param
+const urlProduct = new URLSearchParams(window.location.search).get('product');
+if (urlProduct) {
+    const sel = document.getElementById('f-product');
+    for (let o of sel.options) { if (o.value.toLowerCase().includes(urlProduct.toLowerCase())) { o.selected = true; break; } }
+}
+
+// File upload simulator
+function handleFile(input) {
+    const label = document.getElementById('file-label');
+    if (input.files.length > 0) {
+        const name = input.files[0].name;
+        const size = (input.files[0].size / 1024 / 1024).toFixed(2);
+        label.innerHTML = `<span class="text-jh-green font-medium">📎 ${name}</span><br><span class="text-xs text-jh-muted">${size} MB — Click to change</span>`;
+        document.getElementById('drop-zone').style.borderColor = '#16A34A';
+    }
+}
+
+// Drag and drop
+const dropZone = document.getElementById('drop-zone');
+dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.classList.remove('dragover'); document.getElementById('f-file').files = e.dataTransfer.files; handleFile(document.getElementById('f-file')); });
+
+// Validation
+function validate() {
+    let valid = true;
+    const fields = [
+        {id:'f-name', err:'e-name', check: v => v.trim().length > 0},
+        {id:'f-company', err:'e-company', check: v => v.trim().length > 0},
+        {id:'f-email', err:'e-email', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},
+        {id:'f-phone', err:'e-phone', check: v => v.replace(/\D/g,'').length >= 10}
+    ];
+    fields.forEach(f => {
+        const input = document.getElementById(f.id);
+        const err = document.getElementById(f.err);
+        if (f.check(input.value)) {
+            input.classList.remove('error'); input.classList.add('valid');
+            err.classList.add('hidden');
+        } else {
+            input.classList.remove('valid'); input.classList.add('error');
+            err.classList.remove('hidden');
+            valid = false;
+        }
+    });
+    return valid;
+}
+
+// Live validation on blur
+['f-name','f-company','f-email','f-phone'].forEach(id => {
+    document.getElementById(id).addEventListener('blur', validate);
+});
+
+function getFormData() {
+    return {
+        name: document.getElementById('f-name').value,
+        company: document.getElementById('f-company').value,
+        email: document.getElementById('f-email').value,
+        phone: document.getElementById('f-phone').value,
+        type: document.getElementById('f-type').value,
+        product: document.getElementById('f-product').value,
+        perimeter: document.getElementById('f-perimeter').value,
+        location: document.getElementById('f-location').value,
+        timeline: document.getElementById('f-timeline').value,
+        message: document.getElementById('f-message').value,
+        file: document.getElementById('f-file').files.length > 0 ? document.getElementById('f-file').files[0].name : ''
+    };
+}
+
+function submitWhatsApp() {
+    if (!validate()) return;
+    const d = getFormData();
+    const text = `🏗️ *RFQ - Jhanvi Enterprises*\n━━━━━━━━━━━━━━━━━━━━\n*Contact:* ${d.name}\n*Company:* ${d.company}\n*Email:* ${d.email}\n*Phone:* ${d.phone}\n━━━━━━━━━━━━━━━━━━━━\n*Project Type:* ${d.type || 'Not specified'}\n*Product Interest:* ${d.product || 'Not specified'}\n*Perimeter:* ${d.perimeter ? d.perimeter + ' meters' : 'Not specified'}\n*Location:* ${d.location || 'Not specified'}\n*Timeline:* ${d.timeline || 'Not specified'}\n━━━━━━━━━━━━━━━━━━━━\n*Requirements:*\n${d.message || 'N/A'}${d.file ? '\n\n📎 Attachment: ' + d.file : ''}\n━━━━━━━━━━━━━━━━━━━━\n_Sent from jhanvienterprises.co.in_`;
+    window.open('https://wa.me/918328014122?text=' + encodeURIComponent(text), '_blank');
+}
+
+function submitEmail() {
+    if (!validate()) return;
+    const d = getFormData();
+    const subject = `RFQ from ${d.company} - ${d.product || 'General Inquiry'}`;
+    const body = `Dear Jhanvi Enterprises,\n\nI would like to request a quote.\n\n--- Contact Details ---\nName: ${d.name}\nCompany: ${d.company}\nEmail: ${d.email}\nPhone: ${d.phone}\n\n--- Project Details ---\nProject Type: ${d.type || 'Not specified'}\nProduct Interest: ${d.product || 'Not specified'}\nEstimated Perimeter: ${d.perimeter ? d.perimeter + ' meters' : 'Not specified'}\nProject Location: ${d.location || 'Not specified'}\nTimeline: ${d.timeline || 'Not specified'}\n\n--- Additional Requirements ---\n${d.message || 'N/A'}${d.file ? '\n\nNote: Tender spec file "' + d.file + '" was selected for upload. Please request it via reply.' : ''}\n\nBest regards,\n${d.name}\n${d.company}`;
+    window.location.href = 'mailto:info@jhanvienterprises.co.in?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+
+// Scroll animations
+const observer = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }); }, {threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
